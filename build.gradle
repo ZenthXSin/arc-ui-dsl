@@ -1,0 +1,41 @@
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version '2.2.0'
+}
+
+group = 'arc.ui.dsl'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+
+    // Mindustry / Arc 官方依赖
+    ivy {
+        url 'https://github.com/'
+        patternLayout { artifact '/[organisation]/[module]/releases/download/[revision]/dependencies.jar' }
+        metadataSources { artifact() }
+    }
+}
+
+dependencies {
+    def mindustryVersion = "v159.7"
+    // 编译期依赖 Arc/Mindustry，运行期由最终 Mod 提供
+    compileOnly "Anuken:Mindustry:$mindustryVersion"
+
+    compileOnly "org.jetbrains.kotlin:kotlin-stdlib"
+}
+
+kotlin {
+    jvmToolchain(17)
+}
+
+sourceSets.main.kotlin.srcDirs = ['src/main/kotlin']
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+jar {
+    archiveFileName = "arc-ui-dsl-${version}.jar"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
